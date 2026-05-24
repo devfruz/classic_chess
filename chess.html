@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Chess </title>
+  <link rel="stylesheet" href="chessStyles.css">
+</head>
+<body> 
+  <div class="main_container">
+    <div class="chess_board">
+
+      <div class="square" id="a8"><img id="bR1" class="icon" src="./chess_icons/bR.png" ></div>
+      <div class="square" id="b8"><img id="bN1" class="icon" src="./chess_icons/bN.png" ></div>
+      <div class="square" id="c8"><img id="bB1" class="icon" src="./chess_icons/bB.png" ></div>
+      <div class="square" id="d8"><img id="bQ1" class="icon" src="./chess_icons/bQ.png" ></div>
+      <div class="square" id="e8"><img id="bK1" class="icon" src="./chess_icons/bK.png" ></div>
+      <div class="square" id="f8"><img id="bB2" class="icon" src="./chess_icons/bB.png" ></div>
+      <div class="square" id="g8"><img id="bN2" class="icon" src="./chess_icons/bN.png" ></div>
+      <div class="square" id="h8"><img id="bR2" class="icon" src="./chess_icons/bR.png" ></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square"> <img id="bP1" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP2" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP3" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP4" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP5" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP6" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP7" class="icon" src="./chess_icons/bP.png" > </div>
+      <div class="square"> <img id="bP8" class="icon" src="./chess_icons/bP.png" > </div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square" id="a5"></div>
+      <div class="square" id="b5"></div>
+      <div class="square" id="c5"></div>
+      <div class="square" id="d5"></div>
+      <div class="square" id="e5"></div>
+      <div class="square" id="f5"></div>
+      <div class="square" id="g5"></div>
+      <div class="square" id="h5"></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square" id="a4"></div>
+      <div class="square" id="b4"></div>
+      <div class="square" id="c4"></div>
+      <div class="square" id="d4"></div>
+      <div class="square" id="e4"></div>
+      <div class="square" id="f4"></div>
+      <div class="square" id="g4"></div>
+      <div class="square" id="h4"></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+      <div class="square"></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square"><img id="wP1" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP2" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP3" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP4" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP5" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP6" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP7" class="icon" src="./chess_icons/wP.png" ></div>
+      <div class="square"><img id="wP8" class="icon" src="./chess_icons/wP.png" ></div>
+
+      <div class="square" style="display:none"></div>
+
+      <div class="square" id="a1"><img id="wR1" class="icon" src="./chess_icons/wR.png" ></div>
+      <div class="square" id="b1"><img id="wN1" class="icon" src="./chess_icons/wN.png" ></div>
+      <div class="square" id="c1"><img id="wB1" class="icon" src="./chess_icons/wB.png" ></div>
+      <div class="square" id="d1"><img id="wQ1" class="icon" src="./chess_icons/wQ.png" ></div>
+      <div class="square" id="e1"><img id="wK1" class="icon" src="./chess_icons/wK.png" ></div>
+      <div class="square" id="f1"><img id="wB2" class="icon" src="./chess_icons/wB.png" ></div>
+      <div class="square" id="g1"><img id="wN2" class="icon" src="./chess_icons/wN.png" ></div>
+      <div class="square" id="h1"><img id="wR2" class="icon" src="./chess_icons/wR.png" ></div>
+
+
+    </div>
+  </div>
+  <script>
+    const sel_queen_w = document.getElementById("wQ1") ;
+    const sel_queen_b = document.getElementById("bQ1") ;
+    const sel_king_b = document.getElementById("bK1") ;
+    const sel_king_w = document.getElementById("wK1") ;
+    const sel_rook_b_1 = document.getElementById("bR1") ;
+    const sel_rook_b_2 = document.getElementById("bR2") ;
+    const sel_rook_w_1 = document.getElementById("wR1") ;
+    const sel_rook_w_2 = document.getElementById("wR2") ;
+
+    const sel_squares = document.querySelectorAll(".square") ;
+    const ALL_ITEMS = document.querySelectorAll(".icon") ;
+    const PAWN_IDS_B = ["bP1", "bP2", "bP3", "bP4", "bP5", "bP6", "bP7", "bP8"];
+    const PAWN_IDS_W = ["wP1", "wP2", "wP3", "wP4", "wP5", "wP6", "wP7", "wP8"];
+    const PAWN_DIV_IDS_W = ["a8", "b8", "c8", "d8", "e8", "f8", "g8", "h8"];
+    const PAWN_DIV_IDS_B = ["a1", "b1", "c1", "d1", "e1", "f1", "g1", "h1"];
+    const CASTLING_IDS = ["wR1", "wR2", "wK1", "bR1", "bR2", "bK1"];
+
+    const CASTLING_IDS_B_L = ["bR1", "bK1"];
+    const CASTLING_IDS_B_S = ["bR2", "bK1"];
+    const CASTLING_IDS_W_L = ["wR1", "wK1"];
+    const CASTLING_IDS_W_S = ["wR2", "wK1"];
+
+    const sel_b8 = document.getElementById("b8");
+    const sel_c8 = document.getElementById("c8");
+    const sel_d8 = document.getElementById("d8");
+
+    const sel_f8 = document.getElementById("f8");
+    const sel_g8 = document.getElementById("g8");
+
+    const sel_b1 = document.getElementById("b1");
+    const sel_c1 = document.getElementById("c1");
+    const sel_d1 = document.getElementById("d1");
+
+    const sel_f1 = document.getElementById("f1");
+    const sel_g1 = document.getElementById("g1");
+
+    const check_shifting = {
+      bR1 : false,
+      bR2 : false,
+      bK1 : false,
+      wR1 : false,
+      wR2 : false,
+      wK1 : false,
+    };
+ 
+    // This variables are to track previous move
+    //   so if conditions are met, trigger in_passing
+    // Initialized with values not related to in_passing
+    let track_icon = "wR1";
+    let track_div = "a8";
+
+    // --- in passing ---
+      
+      // Allows a pawn to capture an opponent's pawn
+      // that has moved two squares forward from it
+      // starting position.
+
+      // in passing can only be triggered immediately after
+      // the two-square advanced of the opponent's pawn
+
+    // --- in passing ---
+
+    // console.log(sel_squares);
+    
+    // function used to check empty spaces between rook
+    // and king to allow or not castling
+    function check_space_b_l(div_to_check){
+      if(div_to_check.childElementCount == 0){          
+	//console.log(`${div_to_check.id} is empty`);
+	return true;
+      } else {
+        //console.log(`${div_to_check.id} is NOT empty`);
+        return false;
+      }
+    }
+
+
+    function handle_click(state, img, div){
+      if (state){
+
+        const all_div_ele = div.querySelectorAll('*');
+	if (all_div_ele[0]){
+
+          // --- castling --- 
+	    //Here i must check if rook and king is selected,
+	    // also check which rook is selected to do a 
+            // long or short castling
+
+	    if (CASTLING_IDS_B_L.includes(img.id) &&  CASTLING_IDS_B_L.includes(all_div_ele[0].id) 
+	    && check_shifting[img.id] == false && check_shifting[all_div_ele[0].id] == false ){
+	      if( check_space_b_l(sel_b8) &&  check_space_b_l(sel_c8) && check_space_b_l(sel_d8)){
+                sel_c8.appendChild(sel_king_b); 
+                sel_d8.appendChild(sel_rook_b_1); 
+	      }
+              current_state = false;
+	      // force exit
+	      return;  
+	    }
+
+	    if (CASTLING_IDS_B_S.includes(img.id) &&  CASTLING_IDS_B_S.includes(all_div_ele[0].id) 
+         	&& check_shifting[img.id] == false && check_shifting[all_div_ele[0].id] == false	){
+	      if( check_space_b_l(sel_f8) &&  check_space_b_l(sel_g8) ){
+                sel_g8.appendChild(sel_king_b); 
+                sel_f8.appendChild(sel_rook_b_2); 
+	      }
+              current_state = false;
+	      return;  
+	    }
+
+	    if (CASTLING_IDS_W_L.includes(img.id) &&  CASTLING_IDS_W_L.includes(all_div_ele[0].id)
+		 && check_shifting[img.id] == false && check_shifting[all_div_ele[0].id] == false     ){
+	      if( check_space_b_l(sel_b1) && check_space_b_l(sel_c1) && check_space_b_l(sel_d1) ){
+                sel_c1.appendChild(sel_king_w); 
+                sel_d1.appendChild(sel_rook_w_1); 
+	      }
+              current_state = false;
+	      return;  
+	    }
+
+	    if (CASTLING_IDS_W_S.includes(img.id) &&  CASTLING_IDS_W_S.includes(all_div_ele[0].id)
+		 && check_shifting[img.id] == false && check_shifting[all_div_ele[0].id] == false  ){
+	      if( check_space_b_l(sel_f1) &&  check_space_b_l(sel_g1) ){
+                sel_g1.appendChild(sel_king_w); 
+                sel_f1.appendChild(sel_rook_w_2); 
+	      }
+              current_state = false;
+	      return;  
+	    }
+
+          // --- castling --- 
+
+	  //img is new image and all_div_ele is the old one
+          // replaceChild(new_img, old_img)
+          div.replaceChild(img, all_div_ele[0]);
+	  // adding pawn promotion with a function
+          pawn_promotion(div, img);
+
+
+          // --- castling --- 
+	    // if rook or king was moved/shifted castling should not trigger
+	    if(CASTLING_IDS.includes(img.id)){
+              check_shifting[img.id] = true;
+	    }
+	    if(CASTLING_IDS.includes(all_div_ele[0].id)){
+              check_shifting[all_div_ele[0].id] = true;
+	    }
+          // --- castling --- 
+
+          current_state = false;
+        } else{ 
+          div.appendChild(img);
+	  // adding pawn promotion with a function
+          pawn_promotion(div, img);
+
+          // --- castling --- 
+	    // if rook or king was moved/shifted castling should not trigger
+	    if(CASTLING_IDS.includes(img.id)){
+              check_shifting[img.id] = true;
+	    }
+          // --- castling --- 
+
+          current_state = false;
+
+        } 
+      } else {
+      }
+    };
+
+    function pawn_promotion(div, icon){
+      if ( PAWN_DIV_IDS_W.includes(div.id) && PAWN_IDS_W.includes(icon.id) ){
+        div.replaceChild(sel_queen_w, icon);
+
+      }
+      if ( PAWN_DIV_IDS_B.includes(div.id) && PAWN_IDS_B.includes(icon.id) ){
+        div.replaceChild(sel_queen_b, icon);
+      }
+
+    }	  
+
+    sel_squares.forEach( (div)=>{
+      div.addEventListener('click', ()=>{
+	handle_click(current_state,current_img,div)		
+      })
+    } );
+
+    const sel_bP1 = document.getElementById("bP1");
+    const sel_b7 = document.getElementById("b7");
+    let current_img = "";
+    let current_state = false;
+
+    ALL_ITEMS.forEach( (item)=>{
+      item.addEventListener('click',(e)=>{
+        //Only runs if not previous item was selected  
+	if(!current_state){
+          // IMPORTANT: allows to only click the image and It's parent Div
+          e.stopPropagation();
+          current_img = item ; 
+          current_state = true;
+	}
+
+      });
+    } );
+
+  </script>
+</body>
+</html>

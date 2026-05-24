@@ -1,0 +1,24 @@
+.chess_board{
+  display: grid;
+  grid-template-columns: repeat(8, 1fr); /* 8 equal columns */
+  width: 640px;
+  height: 640px;
+  border: 2px solid #333;
+}
+
+.square{
+  height: 80px;
+}
+
+.icon{
+  width: 80px;
+  height: 80px;
+}
+
+.square:nth-child(odd){background-color:#b68e65;}
+.square:nth-child(even){background-color:#333;}
+
+.square:hover{background-color:blue;}
+
+
+
