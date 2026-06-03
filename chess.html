@@ -32,14 +32,14 @@
 
       <div class="square" style="display:none"></div>
 
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
+      <div class="square" id="a6"></div>
+      <div class="square" id="b6"></div>
+      <div class="square" id="c6"></div>
+      <div class="square" id="d6"></div>
+      <div class="square" id="e6"></div>
+      <div class="square" id="f6"></div>
+      <div class="square" id="g6"></div>
+      <div class="square" id="h6"></div>
 
       <div class="square" style="display:none"></div>
 
@@ -65,14 +65,14 @@
 
       <div class="square" style="display:none"></div>
 
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
-      <div class="square"></div>
+      <div class="square" id="a3"></div>
+      <div class="square" id="b3"></div>
+      <div class="square" id="c3"></div>
+      <div class="square" id="d3"></div>
+      <div class="square" id="e3"></div>
+      <div class="square" id="f3"></div>
+      <div class="square" id="g3"></div>
+      <div class="square" id="h3"></div>
 
       <div class="square" style="display:none"></div>
 
@@ -122,6 +122,51 @@
     const CASTLING_IDS_W_L = ["wR1", "wK1"];
     const CASTLING_IDS_W_S = ["wR2", "wK1"];
 
+    const IN_PASSING_IDS_B = ["a5", "b5", "c5", "d5", "e5", "f5", "g5", "h5"];
+    const IN_PASSING_IDS_W = ["a4", "b4", "c4", "d4", "e4", "f4", "g4", "h4"];
+
+    const in_passing_obj = {
+      a4:["b4"],
+      b4:["a4","c4"],
+      c4:["b4","d4"],
+      d4:["c4","e4"],
+      e4:["d4","f4"],
+      f4:["e4","g4"],
+      g4:["f4","h4"],
+      h4:["g4"],
+      a5:["b5"],
+      b5:["a5","c5"],
+      c5:["b5","d5"],
+      d5:["c5","e5"],
+      e5:["d5","f5"],
+      f5:["e5","g5"],
+      g5:["f5","h5"],
+      h5:["g5"]
+    };
+
+
+    let pawn_shift = {
+      bP1:[false,0],
+      bP2:[false,0],
+      bP3:[false,0],
+      bP4:[false,0],
+      bP5:[false,0],
+      bP6:[false,0],
+      bP7:[false,0],
+      bP8:[false,0],
+      wP1:[false,0],
+      wP2:[false,0],
+      wP3:[false,0],
+      wP4:[false,0],
+      wP5:[false,0],
+      wP6:[false,0],
+      wP7:[false,0],
+      wP8:[false,0]
+    };
+
+    let in_passing_available = false;
+    let in_passing_square = "";
+
     const sel_b8 = document.getElementById("b8");
     const sel_c8 = document.getElementById("c8");
     const sel_d8 = document.getElementById("d8");
@@ -168,10 +213,10 @@
     // and king to allow or not castling
     function check_space_b_l(div_to_check){
       if(div_to_check.childElementCount == 0){          
-	//console.log(`${div_to_check.id} is empty`);
+	console.log(`${div_to_check.id} is empty`);
 	return true;
       } else {
-        //console.log(`${div_to_check.id} is NOT empty`);
+        console.log(`${div_to_check.id} is NOT empty`);
         return false;
       }
     }
@@ -251,6 +296,72 @@
           current_state = false;
         } else{ 
           div.appendChild(img);
+
+          // --- in_passing ---
+
+          // Check if in_passing should trigger
+
+	  //console.log(" Check equal: ", div.id == in_passing_square );
+	  if (in_passing_available && div.id == in_passing_square ){ 
+	    // First select element then remove img
+            document.getElementById(track_div).removeChild(document.getElementById(track_icon));
+            in_passing_available = false;
+            in_passing_square = ""; 
+	    track_icon = "";
+            track_div = "";
+	  }
+
+	  // Track pawn position and movement
+	  if ( PAWN_IDS_B.includes(img.id) ){
+            track_icon = img.id;
+	    console.log("track_icon: ", track_icon );
+            track_div = div.id;
+	    console.log("track_div: ", track_div );
+
+            pawn_shift[track_icon][1] += 1; 
+	    if(pawn_shift[track_icon][1] == 1){
+	      pawn_shift[track_icon][0] = true;
+            } else{  pawn_shift[track_icon][0] = false; }
+              console.log( "bool, int:", pawn_shift[track_icon][0] , pawn_shift[track_icon][1] );
+	  }
+
+	  if ( PAWN_IDS_W.includes(img.id)){
+            track_icon = img.id;
+	    console.log("track_icon: ", track_icon );
+            track_div = div.id;
+	    console.log("track_div: ", track_div );
+
+            pawn_shift[track_icon][1] += 1; 
+	    if(pawn_shift[track_icon][1] == 1){
+	      pawn_shift[track_icon][0] = true;
+            } else{  pawn_shift[track_icon][0] = false; }
+              console.log( "bool, int:", pawn_shift[track_icon][0] , pawn_shift[track_icon][1] );
+	  }
+
+          if(PAWN_IDS_B.includes(track_icon) && IN_PASSING_IDS_B.includes(track_div) && pawn_shift[track_icon][0] ){
+            in_passing_available = true;
+            in_passing_square = track_div[0] + "6"; 
+	  }
+
+          if(PAWN_IDS_W.includes(track_icon) && IN_PASSING_IDS_W.includes(track_div) && pawn_shift[track_icon][0] ){
+            in_passing_available = true;
+	    // access only a part of the string to reuse it later
+            in_passing_square = track_div[0] + "3"; 
+
+	    // Not used, but useful to add more constraints later
+	    //  Here i check if there is a pawn in any othe side squares
+            // if (in_passing_obj[track_div][0]){
+	    //   let div_ele_1 = document.getElementById(in_passing_obj[track_div][0]);
+	    //   check_space_b_l(div_ele_1);	
+	    // }
+            // if (in_passing_obj[track_div][1]){
+	    //   let div_ele_1 = document.getElementById(in_passing_obj[track_div][1]);
+	    //   check_space_b_l(div_ele_1);	
+	    // }
+	  }
+          // --- in_passing ---
+
+
 	  // adding pawn promotion with a function
           pawn_promotion(div, img);
 
